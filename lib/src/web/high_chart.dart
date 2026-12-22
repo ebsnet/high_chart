@@ -9,14 +9,15 @@ import 'js.dart';
 ///A Chart library based on [High Charts (.JS)](https://www.highcharts.com/)
 ///
 class HighCharts extends StatefulWidget {
-  const HighCharts(
-      {required this.data,
-      this.size,
-      this.globalOptions,
-      this.loader = const CircularProgressIndicator(),
-      this.scripts = const [],
-      this.scriptsAreLocalAssets = false,
-      super.key});
+  const HighCharts({
+    required this.data,
+    this.size,
+    this.globalOptions,
+    this.loader = const CircularProgressIndicator(),
+    this.scripts = const [],
+    this.scriptsAreLocalAssets = false,
+    super.key,
+  });
 
   ///Custom `loader` widget, until script is loaded
   ///
@@ -137,7 +138,7 @@ class HighChartsState extends State<HighCharts> {
   @override
   Widget build(BuildContext context) {
     // ignore: undefined_prefixed_name
-/*    ui.platformViewRegistry.registerViewFactory(_highChartsId, (int viewId) {
+    /*    ui.platformViewRegistry.registerViewFactory(_highChartsId, (int viewId) {
       final html.Element htmlElement = html.HTMLDivElement()
         ..style.width = '100%'
         ..style.height = '100%'
@@ -147,17 +148,19 @@ class HighChartsState extends State<HighCharts> {
     return widget.size == null
         ? LayoutBuilder(
             builder: (context, constraints) => ConstrainedBox(
-                constraints: constraints,
-                child: HtmlElementView.fromTagName(
-                  tagName: 'div',
-                  onElementCreated: (element) {
-                    element as web.HTMLElement;
-                    element
-                      ..style.width = '100%'
-                      ..style.height = '100%'
-                      ..id = _highChartsId;
-                  },
-                )))
+              constraints: constraints,
+              child: HtmlElementView.fromTagName(
+                tagName: 'div',
+                onElementCreated: (element) {
+                  element as web.HTMLElement;
+                  element
+                    ..style.width = '100%'
+                    ..style.height = '${constraints.maxHeight}px'
+                    ..id = _highChartsId;
+                },
+              ),
+            ),
+          )
         : SizedBox(
             height: widget.size!.height,
             width: widget.size!.width,
