@@ -115,6 +115,8 @@ class HighCharts extends StatefulWidget {
 }
 
 class HighChartsState extends State<HighCharts> {
+  web.HTMLElement? _chartElement;
+
   final String _highChartsId =
       "HighChartsId${Random().nextInt(900000) + 100000}";
 
@@ -137,29 +139,22 @@ class HighChartsState extends State<HighCharts> {
 
   @override
   Widget build(BuildContext context) {
-    // ignore: undefined_prefixed_name
-    /*    ui.platformViewRegistry.registerViewFactory(_highChartsId, (int viewId) {
-      final html.Element htmlElement = html.HTMLDivElement()
-        ..style.width = '100%'
-        ..style.height = '100%'
-        ..id = _highChartsId;
-      return htmlElement;
-    });*/
     return widget.size == null
         ? LayoutBuilder(
-            builder: (context, constraints) => ConstrainedBox(
-              constraints: constraints,
-              child: HtmlElementView.fromTagName(
+            builder: (context, constraints) {
+              final height = '${constraints.maxHeight}px';
+              _chartElement?.style.height = height;
+              return HtmlElementView.fromTagName(
                 tagName: 'div',
                 onElementCreated: (element) {
-                  element as web.HTMLElement;
-                  element
+                  _chartElement = element as web.HTMLElement;
+                  _chartElement!
                     ..style.width = '100%'
-                    ..style.height = '${constraints.maxHeight}px'
+                    ..style.height = height
                     ..id = _highChartsId;
                 },
-              ),
-            ),
+              );
+            },
           )
         : SizedBox(
             height: widget.size!.height,
